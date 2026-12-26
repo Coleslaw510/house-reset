@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>House Reset — Saturday, Dec 26, 2026</title>
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --bg-accent: #efe9de;
+      --card: #fffdf9;
+      --card-muted: #f3eee5;
+      --border: #e5ddd0;
+      --text: #2c2620;
+      --text-muted: #6f655a;
+      --text-done: #9b9185;
+      --accent: #4c7c5c;
+      --accent-hover: #3f6a4d;
+      --accent-soft: #e6f0e9;
+      --accent-text: #2c5238;
+      --warm: #c77d52;
+      --warm-soft: #faefe7;
+      --danger: #b54d42;
+      --danger-soft: #fbeae8;
+      --shadow: 0 2px 10px rgba(44, 38, 32, 0.05), 0 1px 2px rgba(44, 38, 32, 0.04);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181613;
+        --bg-accent: #211e1a;
+        --card: #24201c;
+        --card-muted: #2d2823;
+        --border: #3a342d;
+        --text: #f3eee6;
+        --text-muted: #aaa093;
+        --text-done: #787066;
+        --accent: #78ad88;
+        --accent-hover: #89ba97;
+        --accent-soft: rgba(120, 173, 136, 0.16);
+        --accent-text: #a9d4b5;
+        --warm: #df9a71;
+        --warm-soft: rgba(223, 154, 113, 0.14);
+        --danger: #e28075;
+        --danger-soft: rgba(226, 128, 117, 0.15);
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #181613;
+      --bg-accent: #211e1a;
+      --card: #24201c;
+      --card-muted: #2d2823;
+      --border: #3a342d;
+      --text: #f3eee6;
+      --text-muted: #aaa093;
+      --text-done: #787066;
+      --accent: #78ad88;
+      --accent-hover: #89ba97;
+      --accent-soft: rgba(120, 173, 136, 0.16);
+      --accent-text: #a9d4b5;
+      --warm: #df9a71;
+      --warm-soft: rgba(223, 154, 113, 0.14);
+      --danger: #e28075;
+      --danger-soft: rgba(226, 128, 117, 0.15);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, var(--bg-accent) 0%, transparent 45%),
+        radial-gradient(circle at 90% 10%, var(--warm-soft) 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: clamp(1.75rem, 5vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .theme-btn {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--card-muted);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Progress card */
+    .progress-card {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .progress-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .progress-stats {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .progress-pct {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--card-muted);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent) 0%, #6ba37d 100%);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-sub {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Celebration Banner */
+    .celebration {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent-text);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .celebration.visible {
+      display: flex;
+    }
+
+    .celebration-icon {
+      font-size: 1.85rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .celebration-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: 0 0 2px;
+    }
+
+    .celebration-text {
+      margin: 0;
+      font-size: 0.88rem;
+      opacity: 0.92;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Controls row */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: inline-flex;
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .reset-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .reset-btn:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* Sections */
+    .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .section-card.all-done {
+      border-color: var(--accent);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--card) 0%, var(--card-muted) 100%);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      font-size: 1.2rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--warm-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-card.all-done .section-icon {
+      background: var(--accent-soft);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-card.all-done .section-badge {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .task-item {
+      border-bottom: 1px solid var(--border);
+      padding: 4px 10px 4px 6px;
+      transition: background 0.18s ease;
+    }
+
+    .task-item:last-child {
+      border-bottom: none;
+    }
+
+    .task-item.done {
+      background: color-mix(in srgb, var(--accent-soft) 38%, transparent);
+    }
+
+    .task-main {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .task-toggle {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 10px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      min-height: 48px;
+      font: inherit;
+    }
+
+    .checkbox {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      color: #fff;
+    }
+
+    .task-toggle:hover .checkbox {
+      border-color: var(--accent);
+    }
+
+    .task-item.done .checkbox {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.02);
+    }
+
+    .checkbox svg {
+      width: 17px;
+      height: 17px;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.15s ease, transform 0.18s ease;
+    }
+
+    .task-item.done .checkbox svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .task-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: color 0.18s ease;
+    }
+
+    .task-item.done .task-title {
+      color: var(--text-done);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .delete-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      opacity: 0.7;
+      transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .delete-btn:hover {
+      opacity: 1;
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* Quick-check sub-items */
+    .sub-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0 12px 14px 50px;
+    }
+
+    .sub-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--card-muted);
+      color: var(--text-muted);
+      border-radius: var(--radius-pill);
+      padding: 7px 12px;
+      min-height: 36px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .sub-chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .sub-chip.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      text-decoration: line-through;
+    }
+
+    .sub-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.65rem;
+      line-height: 1;
+    }
+
+    .sub-chip.checked .sub-dot {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Empty filter state */
+    .empty-state {
+      text-align: center;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    /* Add item form */
+    .add-card {
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .add-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .add-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .add-input {
+      flex: 1 1 200px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .add-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .add-select {
+      flex: 0 1 155px;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .add-btn {
+      flex: 0 0 auto;
+      min-height: 46px;
+      padding: 0 20px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .add-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Reset Confirmation Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(20, 17, 14, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .modal p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-cancel,
+    .modal-confirm {
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .modal-cancel {
+      background: var(--card-muted);
+      color: var(--text);
+    }
+
+    .modal-confirm {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Footer note */
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      .app {
+        padding: 16px 12px 56px;
+      }
+
+      .sub-items {
+        padding-left: 16px;
+      }
+
+      .add-select,
+      .add-btn {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <header class="header">
+      <div>
+        <div class="eyebrow">Weekend Checklist</div>
+        <h1>House Reset</h1>
+        <p class="subtitle">Saturday, December 26, 2026</p>
+      </div>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <section class="progress-card" aria-label="Progress summary">
+      <div class="progress-top">
+        <span class="progress-label">Today's Progress</span>
+        <div class="progress-stats">
+          <span id="completed-counter">0 of 12 done</span>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+      </div>
+      <div class="bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+        <div class="bar-fill" id="bar-fill"></div>
+      </div>
+      <div class="progress-sub">
+        <span id="sub-counter">0 quick steps checked</span>
+        <span id="saved-status">Auto-saved on this device</span>
+      </div>
+    </section>
+
+    <section class="celebration" id="celebration" role="status" aria-live="polite">
+      <div class="celebration-icon">✨</div>
+      <div>
+        <p class="celebration-title">House reset complete — 100%!</p>
+        <p class="celebration-text">Every single task is checked off. Enjoy your fresh, cozy space for the rest of the weekend.</p>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="filter-group" role="tablist" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter-btn" data-filter="remaining" role="tab" aria-selected="false">Remaining</button>
+        <button type="button" class="filter-btn" data-filter="done" role="tab" aria-selected="false">Done</button>
+      </div>
+      <button type="button" class="reset-btn" id="reset-trigger">Reset list</button>
+    </div>
+
+    <div class="sections" id="sections-container"></div>
+
+    <form class="add-card" id="add-form">
+      <label class="add-label" for="new-item-input">+ Add item</label>
+      <div class="add-row">
+        <input
+          type="text"
+          id="new-item-input"
+          class="add-input"
+          placeholder="Add another chore for today..."
+          maxlength="120"
+          autocomplete="off"
+        />
+        <select id="new-item-category" class="add-select" aria-label="Choose category">
+          <option value="downstairs">Downstairs</option>
+          <option value="kitchen">Kitchen</option>
+          <option value="restrooms">Restrooms</option>
+          <option value="spare">Spare Bedroom</option>
+          <option value="gear">Gear</option>
+          <option value="extra">Extra</option>
+        </select>
+        <button type="submit" class="add-btn">Add</button>
+      </div>
+    </form>
+
+    <p class="footer-note">Progress stays saved in your browser when you refresh.</p>
+  </main>
+
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal">
+      <h2 id="reset-modal-title">Reset checklist?</h2>
+      <p>This will uncheck all tasks and quick steps so you can start fresh. Any extra items you added will stay on your list.</p>
+      <div class="modal-actions">
+        <button type="button" class="modal-cancel" id="reset-cancel">Cancel</button>
+        <button type="button" class="modal-confirm" id="reset-confirm">Uncheck all</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "house_reset_2026_12_26_v1";
+
+      const SECTIONS = [
+        { id: "downstairs", title: "Downstairs", icon: "🧸" },
+        { id: "kitchen", title: "Kitchen", icon: "🍋" },
+        { id: "restrooms", title: "Restrooms (3 total)", icon: "🧼" },
+        { id: "spare", title: "Spare Bedroom", icon: "🛏️" },
+        { id: "gear", title: "Gear", icon: "🎒" },
+        { id: "extra", title: "Extra Chores", icon: "➕" }
+      ];
+
+      const DEFAULT_TASKS = [
+        {
+          id: "downstairs-toys",
+          category: "downstairs",
+          title: "Sort and organize all downstairs toys",
+          subs: ["Gather loose toys", "Sort into bins", "Tidy play area"]
+        },
+        {
+          id: "downstairs-builtin-1",
+          category: "downstairs",
+          title: "Clean and organize Built-in #1",
+          subs: ["Clear shelves", "Wipe down surfaces", "Restock neatly"]
+        },
+        {
+          id: "downstairs-builtin-2",
+          category: "downstairs",
+          title: "Clean and organize Built-in #2",
+          subs: ["Clear shelves", "Wipe down surfaces", "Restock neatly"]
+        },
+        {
+          id: "kitchen-clean",
+          category: "kitchen",
+          title: "Clean kitchen",
+          subs: ["Wipe counters", "Stove", "Sink", "Sweep/mop"]
+        },
+        {
+          id: "kitchen-dishes",
+          category: "kitchen",
+          title: "Do all dishes",
+          subs: ["Load/run dishwasher", "Hand-wash pots & pans", "Clear drying rack"]
+        },
+        {
+          id: "kitchen-fridge",
+          category: "kitchen",
+          title: "Clean out the fridge",
+          subs: ["Toss expired items", "Wipe shelves & drawers", "Restock neatly"]
+        },
+        {
+          id: "restroom-1",
+          category: "restrooms",
+          title: "Restroom 1",
+          subs: ["Mirror", "Sink/counter", "Toilet", "Floor/trash"]
+        },
+        {
+          id: "restroom-2",
+          category: "restrooms",
+          title: "Restroom 2",
+          subs: ["Mirror", "Sink/counter", "Toilet", "Floor/trash"]
+        },
+        {
+          id: "restroom-3",
+          category: "restrooms",
+          title: "Restroom 3",
+          subs: ["Mirror", "Sink/counter", "Toilet", "Floor/trash"]
+        },
+        {
+          id: "spare-closet",
+          category: "spare",
+          title: "Clean and organize the spare bedroom closet",
+          subs: ["Sort & declutter", "Wipe shelf/floor", "Put back neatly"]
+        },
+        {
+          id: "spare-room",
+          category: "spare",
+          title: "Clean the spare bedroom",
+          subs: ["Clear surfaces", "Declutter", "Dust", "Vacuum/sweep"]
+        },
+        {
+          id: "gear-work-bag",
+          category: "gear",
+          title: "Organize work bag",
+          subs: ["Empty loose items", "Shake/wipe inside", "Repack essentials"]
+        }
+      ];
+
+      function defaultState() {
+        return {
+          doneTasks: {},
+          doneSubs: {},
+          customTasks: [],
+          filter: "all",
+          theme: null
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            doneTasks: parsed.doneTasks || {},
+            doneSubs: parsed.doneSubs || {},
+            customTasks: Array.isArray(parsed.customTasks) ? parsed.customTasks : [],
+            filter: ["all", "remaining", "done"].includes(parsed.filter) ? parsed.filter : "all",
+            theme: parsed.theme === "dark" || parsed.theme === "light" ? parsed.theme : null
+          };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let wasComplete = false;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota / privacy mode errors
+        }
+      }
+
+      function getAllTasks() {
+        return DEFAULT_TASKS.concat(state.customTasks);
+      }
+
+      function isTaskDone(task) {
+        return Boolean(state.doneTasks[task.id]);
+      }
+
+      function subKey(taskId, index) {
+        return taskId + "::" + index;
+      }
+
+      function applyTheme() {
+        const root = document.documentElement;
+        const icon = document.getElementById("theme-icon");
+        if (state.theme) {
+          root.setAttribute("data-theme", state.theme);
+        } else {
+          root.removeAttribute("data-theme");
+        }
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const activeDark = state.theme === "dark" || (!state.theme && prefersDark);
+        icon.textContent = activeDark ? "☀️" : "🌙";
+      }
+
+      function toggleTheme() {
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const currentlyDark = state.theme === "dark" || (!state.theme && prefersDark);
+        state.theme = currentlyDark ? "light" : "dark";
+        saveState();
+        applyTheme();
+      }
+
+      function toggleTask(task) {
+        const nextDone = !isTaskDone(task);
+        if (nextDone) {
+          state.doneTasks[task.id] = true;
+          if (task.subs) {
+            task.subs.forEach((_, idx) => {
+              state.doneSubs[subKey(task.id, idx)] = true;
+            });
+          }
+        } else {
+          delete state.doneTasks[task.id];
+          if (task.subs) {
+            task.subs.forEach((_, idx) => {
+              delete state.doneSubs[subKey(task.id, idx)];
+            });
+          }
+        }
+        saveState();
+        render();
+      }
+
+      function toggleSub(task, idx) {
+        const key = subKey(task.id, idx);
+        if (state.doneSubs[key]) {
+          delete state.doneSubs[key];
+          delete state.doneTasks[task.id];
+        } else {
+          state.doneSubs[key] = true;
+          const allSubsChecked = task.subs.every((_, i) => Boolean(state.doneSubs[subKey(task.id, i)]));
+          if (allSubsChecked) {
+            state.doneTasks[task.id] = true;
+          }
+        }
+        saveState();
+        render();
+      }
+
+      function deleteCustomTask(taskId) {
+        state.customTasks = state.customTasks.filter((t) => t.id !== taskId);
+        delete state.doneTasks[taskId];
+        Object.keys(state.doneSubs).forEach((k) => {
+          if (k.startsWith(taskId + "::")) delete state.doneSubs[k];
+        });
+        saveState();
+        render();
+      }
+
+      function updateProgress(allTasks) {
+        const total = allTasks.length;
+        const done = allTasks.filter(isTaskDone).length;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        let totalSubs = 0;
+        let doneSubs = 0;
+        allTasks.forEach((task) => {
+          if (task.subs && task.subs.length) {
+            totalSubs += task.subs.length;
+            task.subs.forEach((_, idx) => {
+              if (state.doneSubs[subKey(task.id, idx)]) doneSubs++;
+            });
+          }
+        });
+
+        document.getElementById("completed-counter").textContent = `${done} of ${total} done`;
+        document.getElementById("progress-pct").textContent = `${pct}%`;
+        document.getElementById("bar-fill").style.width = `${pct}%`;
+        document.getElementById("progress-bar-role").setAttribute("aria-valuenow", String(pct));
+        document.getElementById("sub-counter").textContent = `${doneSubs} of ${totalSubs} quick steps checked`;
+
+        const celebration = document.getElementById("celebration");
+        const isComplete = total > 0 && done === total;
+        celebration.classList.toggle("visible", isComplete);
+
+        if (isComplete && !wasComplete) {
+          launchConfetti();
+        }
+        wasComplete = isComplete;
+      }
+
+      function render() {
+        const allTasks = getAllTasks();
+        updateProgress(allTasks);
+
+        // Sync filter buttons
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          const active = btn.dataset.filter === state.filter;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+
+        const container = document.getElementById("sections-container");
+        container.innerHTML = "";
+
+        let renderedSections = 0;
+
+        SECTIONS.forEach((section) => {
+          const sectionTasks = allTasks.filter((t) => t.category === section.id);
+          if (sectionTasks.length === 0) return;
+
+          const visibleTasks = sectionTasks.filter((task) => {
+            const done = isTaskDone(task);
+            if (state.filter === "remaining") return !done;
+            if (state.filter === "done") return done;
+            return true;
+          });
+
+          if (visibleTasks.length === 0) return;
+          renderedSections++;
+
+          const sectionDoneCount = sectionTasks.filter(isTaskDone).length;
+          const allSectionDone = sectionDoneCount === sectionTasks.length;
+
+          const card = document.createElement("section");
+          card.className = "section-card" + (allSectionDone ? " all-done" : "");
+
+          const header = document.createElement("div");
+          header.className = "section-header";
+
+          const titleWrap = document.createElement("div");
+          titleWrap.className = "section-title-wrap";
+
+          const icon = document.createElement("span");
+          icon.className = "section-icon";
+          icon.textContent = section.icon;
+          icon.setAttribute("aria-hidden", "true");
+
+          const h2 = document.createElement("h2");
+          h2.className = "section-title";
+          h2.textContent = section.title;
+
+          titleWrap.appendChild(icon);
+          titleWrap.appendChild(h2);
+
+          const badge = document.createElement("span");
+          badge.className = "section-badge";
+          badge.textContent = `${sectionDoneCount}/${sectionTasks.length}`;
+
+          header.appendChild(titleWrap);
+          header.appendChild(badge);
+          card.appendChild(header);
+
+          const ul = document.createElement("ul");
+          ul.className = "task-list";
+
+          visibleTasks.forEach((task) => {
+            const done = isTaskDone(task);
+            const li = document.createElement("li");
+            li.className = "task-item" + (done ? " done" : "");
+
+            const mainRow = document.createElement("div");
+            mainRow.className = "task-main";
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "task-toggle";
+            btn.setAttribute("aria-pressed", String(done));
+            btn.addEventListener("click", () => toggleTask(task));
+
+            const box = document.createElement("span");
+            box.className = "checkbox";
+            box.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10.5 8 14.5 16 6"></polyline></svg>';
+
+            const title = document.createElement("span");
+            title.className = "task-title";
+            title.textContent = task.title;
+
+            btn.appendChild(box);
+            btn.appendChild(title);
+            mainRow.appendChild(btn);
+
+            if (task.custom) {
+              const delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.className = "delete-btn";
+              delBtn.setAttribute("aria-label", `Remove ${task.title}`);
+              delBtn.textContent = "×";
+              delBtn.addEventListener("click", () => deleteCustomTask(task.id));
+              mainRow.appendChild(delBtn);
+            }
+
+            li.appendChild(mainRow);
+
+            if (task.subs && task.subs.length > 0) {
+              const subsWrap = document.createElement("div");
+              subsWrap.className = "sub-items";
+
+              task.subs.forEach((subLabel, idx) => {
+                const checked = Boolean(state.doneSubs[subKey(task.id, idx)]);
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "sub-chip" + (checked ? " checked" : "");
+                chip.setAttribute("aria-pressed", String(checked));
+                chip.addEventListener("click", () => toggleSub(task, idx));
+
+                const dot = document.createElement("span");
+                dot.className = "sub-dot";
+                dot.textContent = checked ? "✓" : "";
+
+                const text = document.createElement("span");
+                text.textContent = subLabel;
+
+                chip.appendChild(dot);
+                chip.appendChild(text);
+                subsWrap.appendChild(chip);
+              });
+
+              li.appendChild(subsWrap);
+            }
+
+            ul.appendChild(li);
+          });
+
+          card.appendChild(ul);
+          container.appendChild(card);
+        });
+
+        if (renderedSections === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          if (state.filter === "done") {
+            empty.innerHTML = "<strong>Nothing checked off yet</strong>Tap any task or quick step to get your reset rolling.";
+          } else if (state.filter === "remaining") {
+            empty.innerHTML = "<strong>All caught up!</strong>Every task is finished. Enjoy your clean space.";
+          } else {
+            empty.innerHTML = "<strong>No tasks here</strong>Add a chore below to get started.";
+          }
+          container.appendChild(empty);
+        }
+      }
+
+      // Lightweight confetti animation
+      function launchConfetti() {
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.scale(dpr, dpr);
+
+        const colors = ["#4c7c5c", "#78ad88", "#c77d52", "#e6b878", "#d9826c", "#98c1a4"];
+        const pieces = Array.from({ length: 75 }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 6,
+          h: 5 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: 2.5 + Math.random() * 3.8,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        let frame = 0;
+        const maxFrames = 140;
+
+        function tick() {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            p.vy += 0.04;
+            const alpha = Math.max(0, 1 - frame / maxFrames);
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          frame++;
+          if (frame < maxFrames) {
+            requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Wire events
+      document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          saveState();
+          render();
+        });
+      });
+
+      const resetModal = document.getElementById("reset-modal");
+      document.getElementById("reset-trigger").addEventListener("click", () => {
+        resetModal.classList.add("open");
+      });
+      document.getElementById("reset-cancel").addEventListener("click", () => {
+        resetModal.classList.remove("open");
+      });
+      resetModal.addEventListener("click", (e) => {
+        if (e.target === resetModal) resetModal.classList.remove("open");
+      });
+      document.getElementById("reset-confirm").addEventListener("click", () => {
+        state.doneTasks = {};
+        state.doneSubs = {};
+        wasComplete = false;
+        saveState();
+        resetModal.classList.remove("open");
+        render();
+      });
+
+      document.getElementById("add-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("new-item-input");
+        const categorySelect = document.getElementById("new-item-category");
+        const text = input.value.trim();
+        if (!text) return;
+
+        state.customTasks.push({
+          id: "custom-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          category: categorySelect.value,
+          title: text,
+          subs: [],
+          custom: true
+        });
+        if (state.filter === "done") {
+          state.filter = "all";
+        }
+        wasComplete = false;
+        input.value = "";
+        saveState();
+        render();
+      });
+
+      // Initialize
+      applyTheme();
+      const initialTasks = getAllTasks();
+      wasComplete = initialTasks.length > 0 && initialTasks.every(isTaskDone);
+      render();
+    })();
+  </script>
+</body>
+</html>
